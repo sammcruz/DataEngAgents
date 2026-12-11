@@ -1,0 +1,20 @@
+name: manifest
+stage: all
+output: handoffs/{ticket_id}/handoff-manifest.yaml
+required_fields:
+  - ticket_id
+  - workflow_profile
+  - environment
+  - status
+  - updated_at
+  - stages
+allowed_values:
+  status: pending | in-progress | completed | blocked
+stage_status_values: pending | in-progress | completed | failed | waived | skipped | stale
+completion_criteria:
+  - ticket_id is concrete (a work item number, or a short slug for work without a ticket).
+  - workflow_profile is one of the profiles in contracts/profiles.yaml.
+  - Every stage of the profile appears exactly once under stages.
+  - A waived or skipped stage has a reason in notes.
+  - A stage that was sent back upstream, and every stage after it, is stale until redone; rework_log records from, to, reason and time.
+  - No more than 2 automatic backward moves per stage; the third stops and asks the user.

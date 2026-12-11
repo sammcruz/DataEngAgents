@@ -50,6 +50,8 @@ templates.
 | **Workspace design** | `fab-workspace-architecture` (single workspace versus workspace per stage), `fab-workspace-organize` (folders and clean-up), `fab-conventions` (naming standards), `fab-acl-audit` (access control lists) |
 | **Azure DevOps** | `fab-ado-board` (work items, comments, WIQL, pull requests), `fab-ado-wiki` (wiki pages) |
 | **Orientation** | `repo-orientation` (check private knowledge before exploring a repo) |
+| **Working method** | `workflow-profiles` (a profile per kind of work, one small file per stage, a delivery gate), `lazy-engineering` (the shortest diff that works), `layer-gap-analysis` (is the field already in bronze?), `notebook-run-livy-fallback` (last-resort REST route) |
+| **Operations** | `morning-check-playbook` (collect nightly runs, look behind green statuses, known failure signatures) |
 
 ### Agents (`agents/`, `.github/agents/`): who is responsible
 
@@ -64,13 +66,15 @@ templates.
 | `devops-pipeline-agent` | A failed Azure DevOps CI/CD run | `fix-pipeline` |
 | `ado-board-agent`, `ado-wiki-agent` | Board and wiki access, dry-run first | `document-completed-work` |
 | `governance-agent` | Validating skills and agent contracts; keeping the knowledge base small and true | `new-skill`, `memory-review` |
+| `morning-check-agent` | Daily, read-only: did every scheduled pipeline and CI/CD run succeed, how long did it take, why not | `morning-check` |
+| `sprint-close-agent` | End of sprint: ready or not (with evidence), follow-up drafts, post-deployment verification; never deploys | `close-sprint` |
 
 ### Prompts (`prompts/`): what to run
 
 Step-by-step workflows that tie agents and skills together: `fix-bug`,
 `fix-env-diff`, `fix-pipeline`, `deliver-work-item`, `release-notes`,
 `sm-safe-update`, `audit-workspace`, `document-completed-work`,
-`sync-notebook-changes`, `new-skill`, `memory-review`.
+`sync-notebook-changes`, `new-skill`, `memory-review`, `morning-check`, `close-sprint`.
 
 ### Docs (`docs/`)
 
@@ -83,7 +87,7 @@ Step-by-step workflows that tie agents and skills together: `fix-bug`,
   it writes to any table.
 - [`knowledge-layer.md`](docs/knowledge-layer.md) and
   [`templates/knowledge/`](docs/templates/knowledge/): the private knowledge
-  layer and empty templates for it.
+  layer and empty templates for it, including one-file-per-learning entries.
 - [`memory-maintenance.md`](docs/memory-maintenance.md): keeping the knowledge
   layer small, indexed and true: status fields, a generated index, size
   budgets and a periodic review pass.
@@ -100,6 +104,18 @@ Step-by-step workflows that tie agents and skills together: `fix-bug`,
   and lists branch commits.
 - `check_anonymized.py`: scans for leaked ids, e-mails, tenant URLs, tokens
   and (optionally) a private deny-list of names.
+- `workflow_check.py` and [`contracts/`](contracts/): the stage contracts and
+  delivery gate behind the `workflow-profiles` skill. Plain Python, so it works
+  the same under any agent or local model.
+- `learnings.py`: for your **private** knowledge repo. One file per learning
+  with `touches`, an authority and an evidence section; `touches` lists what is
+  known about the notebooks a pull request changes, `aging` and `stale` flag
+  entries to re-check.
+- `morning_collect.py`: read-only collector for the daily morning check (runs,
+  durations, failed activities, CI/CD deployments for every environment).
+- `agent_eval.py` and [`evals/`](evals/README.md): measure whether a change to
+  your agents or knowledge helped, with plan-only cases (tokens per run, and the
+  saving only counts if the plan quality held).
 - `build_knowledge_index.py`: for your **private** knowledge repo. Generates
   an `INDEX.md` per log (one line per entry, with status), lists entries due
   for review, and warns when a file or an always-loaded instruction file

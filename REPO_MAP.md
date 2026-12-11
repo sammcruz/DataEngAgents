@@ -15,6 +15,8 @@ One-page index of everything in this repository. Read this first in a new sessio
 | `devops-pipeline-agent` | A failed Azure DevOps CI/CD pipeline run | `fix-pipeline` |
 | `ado-board-agent` / `ado-wiki-agent` | Board and wiki reads and (dry-run first) writes | `document-completed-work` |
 | `governance-agent` | Validating skills and agent contracts; keeping the knowledge base small and true | `new-skill`, `memory-review` |
+| `morning-check-agent` | The daily read-only "did everything run?" check across DEV, TEST, PROD and CI/CD | `morning-check` |
+| `sprint-close-agent` | End-of-sprint readiness report, follow-up drafts, post-deployment verification | `close-sprint` |
 
 ## Skills (`skills/`)
 
@@ -36,6 +38,11 @@ One-page index of everything in this repository. Read this first in a new sessio
 | `fab-acl-audit` | Inspecting and changing access control lists |
 | `fab-ado-board` / `fab-ado-wiki` | Azure DevOps work items, pull requests and wiki |
 | `repo-orientation` | Checking private knowledge before exploring a repository |
+| `workflow-profiles` | Pick a profile (`full`, `fix`, `validate-only`, `analysis`), one small file per stage, a delivery gate |
+| `lazy-engineering` | Does it need to exist, is it already in the workspace, does Delta already do it; review mode |
+| `layer-gap-analysis` | Which of bronze, silver and gold already has a field, before planning ingestion |
+| `notebook-run-livy-fallback` | Last-resort Livy REST route when `fntk` and `fab` cannot run the code |
+| `morning-check-playbook` | Collection recipe, silent failures and generic failure signatures for the daily check |
 
 ## Tool wiring
 
@@ -50,7 +57,7 @@ One-page index of everything in this repository. Read this first in a new sessio
 
 ## Prompts (`prompts/`)
 
-`fix-bug`, `fix-env-diff`, `fix-pipeline`, `deliver-work-item`, `release-notes`, `sm-safe-update`, `audit-workspace`, `document-completed-work`, `sync-notebook-changes`, `new-skill`, `memory-review`.
+`fix-bug`, `fix-env-diff`, `fix-pipeline`, `deliver-work-item`, `release-notes`, `sm-safe-update`, `audit-workspace`, `document-completed-work`, `sync-notebook-changes`, `new-skill`, `memory-review`, `morning-check`, `close-sprint`.
 
 ## Docs (`docs/`)
 
@@ -62,12 +69,16 @@ One-page index of everything in this repository. Read this first in a new sessio
 | `memory-maintenance.md` | Status fields, generated index, size budgets and the periodic review pass for the knowledge layer |
 | `write-contract.md` | The permission / safety pattern / rerun / schema agreement made before any write |
 | `standing-instructions.template.md` | A starting point for a user-level instruction file |
-| `templates/knowledge/` | Empty templates for the private knowledge repository |
+| `templates/knowledge/` | Empty templates for the private knowledge repository, including `learnings/` |
 | `prompt-cookbook.md` | Example prompts for the skills, for Codex, GitHub Copilot and Claude Code |
 
 ## Scripts (`scripts/`)
 
 - `fab_ado_board_agent.py`, `fab_ado_wiki_agent.py`: Azure DevOps runners, dry-run by default.
+- `workflow_check.py`: stage files, contracts and the delivery gate for `workflow-profiles` (contracts in `contracts/`).
+- `learnings.py`: one-file-per-learning tool for the private knowledge repository (`new`, `touches`, `confirm`, `aging`, `stale`, `index`, `validate`).
+- `morning_collect.py`: read-only collector behind `morning-check` (config: `morning_collect.config.example.json`).
+- `agent_eval.py`: tokens and cost per plan-only eval run (procedure in `evals/README.md`).
 - `build_knowledge_index.py`: generates `INDEX.md` for a private knowledge repo and flags entries due for review and files over budget.
 - `check_anonymized.py`: scans for ids, e-mails, tenant URLs, tokens and (optionally) a private deny-list of names.
 - `quick_validate.py`, `init_skill.py`, `generate_openai_yaml.py`: validate and scaffold skills.

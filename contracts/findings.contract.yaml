@@ -1,0 +1,16 @@
+name: findings
+stage: findings
+output: handoffs/{ticket_id}/01-findings.yaml
+required_fields:
+  - ticket_id
+  - question
+  - method
+  - evidence
+  - answer
+  - confidence
+  - follow_ups
+allowed_values:
+  confidence: confirmed | likely | unverified
+completion_criteria:
+  - evidence quotes literal output with environment and date.
+  - confidence is unverified when the answer rests on something that was not read or run.

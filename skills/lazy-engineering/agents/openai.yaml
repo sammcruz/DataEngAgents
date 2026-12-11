@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lazy Engineering"
+  short_description: "Find the shortest change that works"
+  default_prompt: "Use $lazy-engineering to review this change for anything that does not need to exist, and suggest the shorter form."

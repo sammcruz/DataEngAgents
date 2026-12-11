@@ -36,7 +36,8 @@ It follows the model in Anthropic's article [The components of agent memory](htt
 3. **One file per entry once the log passes about 25 KB.** Put them in `errors/entries/YYYY-MM-DD-slug.md` using [`ENTRY.template.md`](templates/knowledge/errors/ENTRY.template.md). Per-entry files cannot clobber each other, and the index links straight to them. Customer and repository pages should likewise hold one subject each.
 4. **Correct in place.** When a note turns out wrong, fix the note, set its status and date, and add one line saying what changed. Do not leave the wrong claim standing with a correction elsewhere.
 5. **Run a review pass on a schedule** (weekly or monthly) with the [`memory-review`](../prompts/memory-review.md) prompt. It rechecks volatile and unverified entries against the real tool or API, merges duplicates, fixes broken links, and promotes lessons that keep recurring into a skill or an anonymised write-up.
-6. **Check the budget.** `python scripts/build_knowledge_index.py <knowledge-dir> --check --injected <your-instruction-file>` fails when an index is stale, a file is over its size budget, or an always-loaded file is too long. Wire it into a pre-commit hook in the private repository.
+6. **Prefer per-learning files with an authority and a last-verified date.** [`scripts/learnings.py`](../scripts/learnings.py) keeps one file per lesson with `touches` (which notebooks and tables it concerns), `authority` (observed, repo-verified, empirically tested or stated by the user), `last_verified` and `confirmations`. `confirm <id>` records a re-check, `aging --days 90` lists live entries nobody has verified lately, and `stale <names-file>` lists entries whose notebooks no longer exist. All three only **flag**: a human decides what to retire. A small `core` tier is printed in full at the top of the index for rules that apply to nearly every task; keep it short. Details: [`templates/knowledge/learnings/README.md`](templates/knowledge/learnings/README.md).
+7. **Check the budget.** `python scripts/build_knowledge_index.py <knowledge-dir> --check --injected <your-instruction-file>` fails when an index is stale, a file is over its size budget, or an always-loaded file is too long. Wire it into a pre-commit hook in the private repository.
 
 ## Guidance for the agent that writes notes
 
@@ -48,6 +49,8 @@ It follows the model in Anthropic's article [The components of agent memory](htt
 ## Evaluating it
 
 Keep a handful of past incidents with known root causes. Replay them with the knowledge layer enabled and with it removed, and compare how many are solved and how many tool calls it takes. If the gap closes, the notes are not earning their size and the review pass should trim them.
+
+Do not re-implement past tasks to measure this: the live systems keep changing. Ask for a **plan only** for a frozen task description, so what varies between runs is your setup, and score the plan against a checklist. [`evals/README.md`](../evals/README.md) and [`scripts/agent_eval.py`](../scripts/agent_eval.py) do this for Claude Code sessions: they count tokens per run, compare the median per change, and only count a saving if the plan quality held. Keep the cases in your private repository.
 
 ## Safety
 

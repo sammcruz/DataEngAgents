@@ -1,0 +1,18 @@
+name: implementation
+stage: implementation
+output: handoffs/{ticket_id}/02-implementation.yaml
+required_fields:
+  - ticket_id
+  - environment
+  - artifacts_changed
+  - change_summary
+  - snapshot_or_rollback
+  - persisted_via
+  - sessions_and_scratch_cleaned
+allowed_values:
+  persisted_via: workspace-only | git-integration | pull-request | not-persisted
+completion_criteria:
+  - environment is DEV or TEST; PROD is never written outside CI/CD.
+  - artifacts_changed lists the exact notebook, pipeline or table names (resolved by name, no IDs).
+  - snapshot_or_rollback says where the pre-change copy is, or why none is needed.
+  - sessions_and_scratch_cleaned confirms fntk sessions, debug notebooks and temporary tables were removed.

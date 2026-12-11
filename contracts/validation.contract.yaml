@@ -1,0 +1,21 @@
+name: validation
+stage: validation
+output: handoffs/{ticket_id}/03-validation.yaml
+required_fields:
+  - ticket_id
+  - validation_scope
+  - acceptance_criteria_coverage
+  - structure_check
+  - totals_check
+  - example_check
+  - evidence
+  - failures
+  - residual_risks
+  - recommendation
+allowed_values:
+  recommendation: ready_for_delivery | needs_rework | blocked
+completion_criteria:
+  - Checks ran in order (structure, totals, example) and stopped at the first failure.
+  - evidence is the literal query or run output with environment and date, not a summary.
+  - failures says none, or marks each one blocking or non-blocking.
+  - Evidence from an earlier run is labelled historical and rerun before it counts as current.

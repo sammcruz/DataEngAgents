@@ -1,0 +1,16 @@
+name: design
+stage: design
+output: handoffs/{ticket_id}/01-design.yaml
+required_fields:
+  - ticket_id
+  - approach
+  - proposed_changes
+  - write_contracts
+  - validation_plan
+  - approval
+allowed_values:
+  approval: pending | approved | rejected
+completion_criteria:
+  - write_contracts gives, for every table or notebook touched, the permission, the safety pattern, what a second run does, and the schema behaviour.
+  - validation_plan lists structure, totals and example checks in that order.
+  - approval is approved only after the user said so in this conversation.

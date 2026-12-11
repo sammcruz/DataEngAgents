@@ -19,3 +19,9 @@ output/
 
 # Private deny-list for scripts/check_anonymized.py (customer/employer names)
 .anonymize-denylist.txt
+
+# Workflow handoff files (they can hold customer names) and local configs
+handoffs/
+morning-check.config.json
+evals/results.csv
+evals/prices.json

@@ -1,0 +1,8 @@
+# Workflow profiles: which stages a piece of work goes through.
+# Format: `<profile>: stage, stage, ...`  (read by scripts/workflow_check.py)
+# The stage names match contracts/<stage>.contract.yaml.
+profiles:
+  full: grounding, design, implementation, validation, delivery
+  fix: grounding, proposal, implementation, validation, delivery
+  validate-only: grounding, validation, delivery
+  analysis: grounding, findings

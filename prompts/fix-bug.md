@@ -16,7 +16,9 @@ Take a reported data bug from symptom to documented fix, with one hard stop: no 
 
 ## Before starting
 
-Read your private knowledge for the customer and repository if it exists (environment names, editing discipline, board conventions, workspace map and design notes, known incidents). See [`docs/knowledge-layer.md`](../docs/knowledge-layer.md).
+Read your private knowledge for the customer and repository if it exists (environment names, editing discipline, board conventions, workspace map and design notes, known incidents). Read the knowledge index first and open only the entries that match the notebooks or tables in scope. See [`docs/knowledge-layer.md`](../docs/knowledge-layer.md).
+
+For work that touches a live workspace, pick a profile first (`fix` for a bug) with the [`workflow-profiles`](../skills/workflow-profiles/SKILL.md) skill. It keeps one small file per stage and a delivery check.
 
 ## Workflow
 
@@ -46,7 +48,7 @@ Present, before changing anything:
 
 1. Snapshot the live notebook first (`fntk notebook get-content --output-file` or `fab export`). Apply the approved change with a targeted `fntk cell update`, or edit the export and `fab import -f` for larger edits. Never edit a customer's local git checkout. Iterate on the changed cell in one live `fntk` session, remembering that running a writer cell writes for real.
 2. Delete the `fntk` session, then re-run the real writer notebook end to end with `fab job start`. A warm interactive kernel can hide state. Read what its default parameters mean before running (a mode flag that looks destructive may be its normal production behaviour).
-3. Validate against both the specific example from the report and the aggregate count for the affected population.
+3. Validate in this order and stop at the first failure: **(a) structure**: columns, data types and key uniqueness are as expected; **(b) totals**: row counts and key measures before and after, including the rows that should *not* have changed; **(c) example**: the specific record from the report. For (b) and (c) check **both** the example and the aggregate count for the affected population (the error or rejection count for that condition should drop to zero or the expected delta). A single-record check alone does not prove the fix.
 4. Drop any candidate or staging table created for validation (a new permanent table still goes through your schema and migration notebooks). Delete every `fntk` session you started and every debug notebook or `Files/_debug` path you created.
 5. State plainly which environment now holds the fix. Never write to production directly, and never assume git or other environments picked it up. Ask.
 
@@ -60,7 +62,7 @@ Use `fab-ado-board` (never raw `curl` with an inlined token).
 
 ## After finishing
 
-Summarize root cause, notebooks touched, environments changed, validation evidence and the work item created or updated. Then record anything durable in your private knowledge base: standing design facts in the repository notes, a specific incident in the error log, a cross-project decision in the decision log.
+Summarize root cause, notebooks touched, environments changed, validation evidence and the work item created or updated. Then record anything durable in your private knowledge base without waiting to be asked: standing design facts in the repository notes, and a specific incident or a cross-project decision as a learning entry (`python3 scripts/learnings.py new "Title" --type <type> ...`, with Decided, Evidence, Tried and ruled out, Watch out). Before opening or updating a pull request, run `python3 scripts/learnings.py touches <notebooks and tables the PR changes>` and read any hits.
 
 ## Success Criteria
 

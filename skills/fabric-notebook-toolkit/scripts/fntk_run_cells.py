@@ -100,7 +100,8 @@ def run_cell(ws, art, code, timeout, limit):
     res = fntk(["code", "run", "-w", ws, "-a", art, "--code", code])
     if res.get("status") == "error":
         return False, "code run failed: %s" % json.dumps(res.get("error"), indent=1)
-    eid = (res.get("data") or {}).get("execution_id")
+    # newer fntk builds return the id as op_id; older ones used execution_id
+    eid = (res.get("data") or {}).get("execution_id") or (res.get("data") or {}).get("op_id")
     if not eid:
         return False, "no execution_id in response: %s" % json.dumps(res)[:1000]
     print("  execution_id=%s" % eid)

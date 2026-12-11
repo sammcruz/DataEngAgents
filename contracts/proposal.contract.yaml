@@ -1,0 +1,20 @@
+name: proposal
+stage: proposal
+output: handoffs/{ticket_id}/01-proposal.yaml
+required_fields:
+  - ticket_id
+  - root_cause
+  - evidence
+  - proposed_change
+  - blast_radius
+  - out_of_scope_findings
+  - write_contracts
+  - approval
+allowed_values:
+  approval: pending | approved | rejected
+completion_criteria:
+  - root_cause is checked against real data; evidence quotes the literal query output.
+  - proposed_change is the exact edit (the line, list or cell).
+  - blast_radius is a measured count, not an estimate.
+  - out_of_scope_findings says none, or lists adjacent problems that are not folded into this fix.
+  - approval is approved only after the user said so in this conversation. Nothing is implemented while it is pending.
