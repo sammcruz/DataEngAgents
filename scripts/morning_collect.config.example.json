@@ -1,0 +1,19 @@
+{
+  "workspaces": {
+    "DEV": "<workspace-dev>.Workspace",
+    "TEST": "<workspace-test>.Workspace",
+    "PROD": "<workspace-prod>.Workspace"
+  },
+  "pipelines": [
+    "<main-pipeline>",
+    "<ingestion-pipeline>"
+  ],
+  "main_pipeline": "<main-pipeline>",
+  "ado": {
+    "org": "<your-organization>",
+    "project": "<your-project>",
+    "pipelines": {
+      "1": "<deploy pipeline: main -> TEST -> PROD>"
+    }
+  }
+}

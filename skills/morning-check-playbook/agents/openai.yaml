@@ -1,0 +1,4 @@
+interface:
+  display_name: "Morning Check Playbook"
+  short_description: "Daily pipeline check and failure signatures"
+  default_prompt: "Use $morning-check-playbook to check last night's pipeline and CI/CD runs and explain anything that failed, read-only."

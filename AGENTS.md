@@ -40,6 +40,23 @@ unknown URL hosts. Put customer, employer and project names in a private,
 git-ignored `.anonymize-denylist.txt` (one per line) and it flags those too.
 Enable the bundled hook with `git config core.hooksPath .githooks`.
 
+## Work with a profile, check before you deliver
+
+For any item that touches a live Fabric workspace, follow
+`skills/workflow-profiles/SKILL.md`: pick `full`, `fix`, `validate-only` or
+`analysis`, write one small file per stage under `handoffs/<ticket>/`, and run
+
+```bash
+python scripts/workflow_check.py delivery <ticket>
+```
+
+before you close the work. In your **private** knowledge repository, also run
+`python scripts/learnings.py touches <names you changed>` before opening a
+pull request, and record a non-obvious learning with
+`python scripts/learnings.py new ...` at the end of the task. Prefer `fntk`
+(a live session) or `fab job start --wait` to run notebooks; the Livy REST
+fallback is `skills/notebook-run-livy-fallback/`.
+
 ## Directory map
 
 | Path | Layer | Answers |
@@ -49,6 +66,8 @@ Enable the bundled hook with `git config core.hooksPath .githooks`.
 | `agents/`, `.github/agents/` | Agents | Who is responsible? |
 | `skills/` | Skills | What specialized knowledge is needed? |
 | `prompts/` | Prompts | What specific action to run? |
+| `contracts/` | — | One small contract per workflow stage, and the profiles, checked by `scripts/workflow_check.py` |
+| `evals/` | — | Plan-only evals: a case template and the procedure (`scripts/agent_eval.py` measures tokens per run) |
 | `scripts/` | — | Executable runners backing the agents above |
 | `.claude/`, `.claude-plugin/`, `CLAUDE.md` | — | Claude Code wiring: symlinks to `skills/`, `agents/`, `prompts/`, the plugin manifest, and an import of this file. Edit the real folders, not the links |
 | *(private repo)* | Knowledge | What is true about this customer? See `docs/knowledge-layer.md` |
@@ -77,6 +96,11 @@ Enable the bundled hook with `git config core.hooksPath .githooks`.
    knowledge belongs in a private repository (`docs/knowledge-layer.md`).
 6. **Never edit a customer repository's local checkout.** Author live in the
    Fabric workspace with `fab` or `fntk`.
+7. **Do not change guardrails on your own.** Instruction files, agent and
+   command definitions, hard rules and approval gates, permission and hook
+   settings, and eval cases change only when the user asks for that change.
+   Propose the wording in your wrap-up instead. Skills, scripts, knowledge
+   notes and tool guidance you may improve yourself.
 
 ## Quick start (read-only, safe to run without any config)
 

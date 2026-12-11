@@ -74,6 +74,7 @@ Either way you can skip the slash and describe the task: Claude matches a skill 
     <td width="25%" valign="top"><a href="#architecture"><strong>Architecture</strong></a><br>Design and audit single-workspace or per-stage layouts</td>
     <td width="25%" valign="top"><a href="#apis"><strong>APIs</strong></a><br>Bridge into REST workflows</td>
     <td width="25%" valign="top"><a href="#permissions"><strong>Permissions</strong></a><br>Review ACLs before changing access</td>
+    <td width="25%" valign="top"><a href="#workflow"><strong>Workflow</strong></a><br>Daily check, sprint close, profiles, gap analysis</td>
   </tr>
 </table>
 
@@ -491,6 +492,110 @@ Claude Code:
 
 ```text
 Use the fab-acl-audit skill to inspect the current ACLs, then render the command I would use to grant Viewer access to a specific user without executing it yet.
+```
+
+---
+
+## Workflow
+
+### Run the daily morning check
+
+Codex:
+
+```text
+Use $morning-check-playbook and follow prompts/morning-check.md to check every scheduled pipeline and CI/CD run in DEV, TEST and PROD for the last 24 hours. Read-only: report status and total duration per run, look behind green statuses, and propose fixes without running any.
+```
+
+GitHub Copilot:
+
+```text
+Use the /morning-check-playbook skill and follow prompts/morning-check.md to check every scheduled pipeline and CI/CD run in DEV, TEST and PROD for the last 24 hours. Read-only: report status and total duration per run, look behind green statuses, and propose fixes without running any.
+```
+
+Claude Code:
+
+```text
+Run the morning check (the morning-check prompt, or /dataengagents:morning-check) for the last 24 hours across DEV, TEST and PROD. Read-only: report status and total duration per run, look behind green statuses, and propose fixes without running any.
+```
+
+### Close a sprint
+
+Codex:
+
+```text
+Follow prompts/close-sprint.md for Sprint 12 of <ClientName>. Stop after the readiness report and the follow-up drafts and wait for me. Never deploy, approve or send anything.
+```
+
+GitHub Copilot:
+
+```text
+Follow prompts/close-sprint.md for Sprint 12 of <ClientName>. Stop after the readiness report and the follow-up drafts and wait for me. Never deploy, approve or send anything.
+```
+
+Claude Code:
+
+```text
+Run the close-sprint prompt for Sprint 12 of <ClientName>. Stop after the readiness report and the follow-up drafts and wait for me. Never deploy, approve or send anything.
+```
+
+### Start work with a profile and a delivery check
+
+Codex:
+
+```text
+Use $workflow-profiles for work item 1234. Pick a profile, write the grounding file, and do not implement anything until I approve the proposal. Run the delivery check before you say it is done.
+```
+
+GitHub Copilot:
+
+```text
+Use the /workflow-profiles skill for work item 1234. Pick a profile, write the grounding file, and do not implement anything until I approve the proposal. Run the delivery check before you say it is done.
+```
+
+Claude Code:
+
+```text
+Use the workflow-profiles skill for work item 1234. Pick a profile, write the grounding file, and do not implement anything until I approve the proposal. Run the delivery check before you say it is done.
+```
+
+### Find out which layers already have a field
+
+Codex:
+
+```text
+Use $layer-gap-analysis to find out whether the field customer_segment already exists in bronze, silver or gold in DEV, read-only, and tell me which layers need work before anything is planned.
+```
+
+GitHub Copilot:
+
+```text
+Use the /layer-gap-analysis skill to find out whether the field customer_segment already exists in bronze, silver or gold in DEV, read-only, and tell me which layers need work before anything is planned.
+```
+
+Claude Code:
+
+```text
+Use the layer-gap-analysis skill to find out whether the field customer_segment already exists in bronze, silver or gold in DEV, read-only, and tell me which layers need work before anything is planned.
+```
+
+### Review a change for over-engineering
+
+Codex:
+
+```text
+Use $lazy-engineering in review mode on the notebook changes in this branch. One line per finding with a tag and a shorter replacement. Do not remove validation, error tables or migrations.
+```
+
+GitHub Copilot:
+
+```text
+Use the /lazy-engineering skill in review mode on the notebook changes in this branch. One line per finding with a tag and a shorter replacement. Do not remove validation, error tables or migrations.
+```
+
+Claude Code:
+
+```text
+Use the lazy-engineering skill in review mode on the notebook changes in this branch. One line per finding with a tag and a shorter replacement. Do not remove validation, error tables or migrations.
 ```
 
 ---

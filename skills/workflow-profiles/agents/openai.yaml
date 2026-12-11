@@ -1,0 +1,4 @@
+interface:
+  display_name: "Workflow Profiles"
+  short_description: "Pick a profile and gate delivery"
+  default_prompt: "Use $workflow-profiles to pick a profile for this work item, write the stage files, and run the delivery check before closing."

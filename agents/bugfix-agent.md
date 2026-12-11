@@ -40,7 +40,7 @@ Out of scope: same-code cross-environment drift ([`incident-agent`](incident-age
 ## Hard rules
 
 - No implementation without explicit sign-off on the proposal, which includes a [write contract](../docs/write-contract.md) for every table or notebook it would touch.
-- Evidence is quoted as the literal query output, never paraphrased.
+- Evidence is quoted as the literal query output, never paraphrased. Validate in order: structure, then totals (including the rows that should not have changed), then the example from the report.
 - Candidate or staging tables used for validation are dropped afterwards.
 - Adjacent or unrelated findings are reported separately and never bundled into the fix without being asked.
 - Never edit a customer's local git checkout; never write to production outside CI/CD.

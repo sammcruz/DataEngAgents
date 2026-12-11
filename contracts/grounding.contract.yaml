@@ -1,0 +1,19 @@
+name: grounding
+stage: grounding
+output: handoffs/{ticket_id}/00-grounding.yaml
+required_fields:
+  - ticket_id
+  - source
+  - summary
+  - acceptance_criteria
+  - affected_artifacts
+  - learnings_checked
+  - recommended_workflow_profile
+  - open_questions
+allowed_values:
+  recommended_workflow_profile: full | fix | validate-only | analysis
+completion_criteria:
+  - The work item (and its comments) was read from its source, not taken from a paraphrase.
+  - affected_artifacts names real notebooks, pipelines, tables, models or reports found in the live workspace.
+  - learnings_checked lists what scripts/learnings.py touches (or the INDEX) returned, or says none.
+  - open_questions says none, or lists what blocks design or implementation.

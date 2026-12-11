@@ -1,7 +1,9 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "dataengagents",
-  "owner": { "name": "Samantha Cruz" },
+  "owner": {
+    "name": "DataEngAgents"
+  },
   "metadata": {
     "description": "Microsoft Fabric and Azure DevOps skills, agents and prompts"
   },
@@ -10,7 +12,7 @@
       "name": "dataengagents",
       "source": "./",
       "description": "Skills, agents and workflow prompts for Microsoft Fabric and Azure DevOps work with a dry-run-first safety model",
-      "version": "0.1.0"
+      "version": "0.2.0"
     }
   ]
 }

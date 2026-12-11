@@ -16,7 +16,7 @@ Read a failed pipeline run and its logs, diagnose the failure, present fix optio
 ## Before starting
 
 1. Read your private customer notes for the organization, project and the deployment pipeline's path, if they exist.
-2. Check [`docs/gotchas.md`](../docs/gotchas.md) for a known root cause before re-diagnosing.
+2. Check your private knowledge index and [`docs/gotchas.md`](../docs/gotchas.md) for a known root cause before re-diagnosing.
 3. Confirm Azure DevOps access is actually available in this session before promising to execute anything.
 4. **Read the actual deploy script and YAML once.** `fabric-cicd`-style pipelines typically deploy whatever is checked out of git, so they are blind to anything fixed only in a live workspace.
 

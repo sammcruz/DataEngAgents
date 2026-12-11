@@ -16,7 +16,7 @@ Diagnose why the same pipeline or notebook behaves differently across environmen
 
 ## Before starting
 
-Read your private knowledge for the customer and repository if it exists, including known incidents. See [`docs/knowledge-layer.md`](../docs/knowledge-layer.md) and [`docs/gotchas.md`](../docs/gotchas.md).
+Read your private knowledge for the customer and repository if it exists, including known incidents (read the knowledge index first and open only the matching entries). See [`docs/knowledge-layer.md`](../docs/knowledge-layer.md) and [`docs/gotchas.md`](../docs/gotchas.md). If a scheduled pipeline is what failed, the [`morning-check-playbook`](../skills/morning-check-playbook/SKILL.md) skill lists the usual signatures.
 
 ## Workflow
 
@@ -31,7 +31,7 @@ Read your private knowledge for the customer and repository if it exists, includ
 
 ## After finishing
 
-Summarize root cause, items touched, environments changed and validation evidence. Record a specific incident in the error log. Record how the workspace is designed to work (a notebook's real purpose, a convention, a cross-notebook dependency) in the repository notes.
+Summarize root cause, items touched, environments changed and validation evidence. Record a specific incident as a learning entry (`python3 scripts/learnings.py new "Title" --type error ...`) with its evidence. Record how the workspace is designed to work (a notebook's real purpose, a convention, a cross-notebook dependency) in the repository notes.
 
 ## Success Criteria
 

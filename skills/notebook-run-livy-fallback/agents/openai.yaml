@@ -1,0 +1,4 @@
+interface:
+  display_name: "Notebook Run Livy Fallback"
+  short_description: "Last-resort Livy route to run code"
+  default_prompt: "Use $notebook-run-livy-fallback only if fntk and fab cannot run this code, and explain which sequence you will use."

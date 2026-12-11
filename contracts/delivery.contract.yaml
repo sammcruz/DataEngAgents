@@ -1,0 +1,16 @@
+name: delivery
+stage: delivery
+output: handoffs/{ticket_id}/04-delivery.yaml
+required_fields:
+  - ticket_id
+  - environments_holding_fix
+  - propagation_pending
+  - work_item_update
+  - persisted_state_verified
+  - learnings_recorded
+  - follow_ups
+completion_criteria:
+  - persisted_state_verified says what was checked (git/status, branch history, a live read), not what was assumed.
+  - propagation_pending names the environments that still need the same change.
+  - work_item_update says what was written to the board, in plain language, and the state it moved to.
+  - learnings_recorded names the learnings entry or repo knowledge file written, or says none was needed.

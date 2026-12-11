@@ -1,0 +1,4 @@
+interface:
+  display_name: "Layer Gap Analysis"
+  short_description: "Which layers already have a field"
+  default_prompt: "Use $layer-gap-analysis to find out which of bronze, silver and gold already hold this field, read-only, before planning ingestion."

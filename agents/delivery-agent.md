@@ -46,4 +46,4 @@ Out of scope: pure investigation with no work item ([`incident-agent`](incident-
 
 ## Golden Rule
 
-"It ran without error" is not validation. Show counts, samples or a before/after comparison.
+"It ran without error" is not validation. Show counts, samples or a before/after comparison, in this order: structure (columns, types, key uniqueness), then totals (including the rows that should not have changed), then a known example.
